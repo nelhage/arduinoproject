@@ -20,11 +20,15 @@
         this.mode = 3;
       }
       this.clock = 0;
-      this.knobs = Array.prototype.slice.apply(
+      this.knobValues = this.config.knobs.slice();
+      const knobEls = Array.prototype.slice.apply(
         document.getElementById('knobs').getElementsByTagName('input')
       );
-      for (let i = 0; i < 3; i++) {
-        this.knobs[i].valueAsNumber = this.config.knobs[i];
+      for (let i = 0; i < knobEls.length; i++) {
+        knobEls[i].valueAsNumber = this.knobValues[i];
+        knobEls[i].addEventListener('input', (e) => {
+          this.knobValues[i] = e.target.valueAsNumber;
+        });
       }
     }
 
@@ -84,7 +88,7 @@
     async start() {
       while (true) {
         this.clock += 1;
-        const knobs = this.knobs.map((el) => el.valueAsNumber);
+        const knobs = this.knobValues;
         Module._tick(this.clock & 0xffff, knobs[0], knobs[1], knobs[2]);
         this.update_url(knobs);
         this.refresh();
