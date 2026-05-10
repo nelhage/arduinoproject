@@ -21,13 +21,15 @@
       }
       this.clock = 0;
       this.knobValues = this.config.knobs.slice();
-      const knobEls = Array.prototype.slice.apply(
-        document.getElementById('knobs').getElementsByTagName('input')
-      );
+      const knobsEl = document.getElementById('knobs');
+      const knobEls = Array.prototype.slice.apply(knobsEl.getElementsByTagName('input'));
+      const valueEls = Array.prototype.slice.apply(knobsEl.getElementsByClassName('value'));
       for (let i = 0; i < knobEls.length; i++) {
         knobEls[i].valueAsNumber = this.knobValues[i];
+        valueEls[i].textContent = this.knobValues[i];
         knobEls[i].addEventListener('input', (e) => {
           this.knobValues[i] = e.target.valueAsNumber;
+          valueEls[i].textContent = e.target.valueAsNumber;
         });
       }
     }

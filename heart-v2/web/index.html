@@ -25,15 +25,40 @@
          height: var(--led-size);
          border-radius: var(--led-size);
      }
+
+     #knobs {
+         display: flex;
+         justify-content: space-around;
+         width: var(--display-size);
+         margin-top: 1em;
+     }
+
+     .knob {
+         display: flex;
+         align-items: center;
+         gap: 0.5em;
+     }
+
+     .knob input[type="range"] {
+         writing-mode: vertical-lr;
+         direction: rtl;
+         height: 150px;
+     }
+
+     .knob .value {
+         font-family: monospace;
+         min-width: 3ch;
+         text-align: right;
+     }
     </style>
   </head>
   <body>
     <div id='container'>
     </div>
     <div id='knobs'>
-      <input type="range" min="0" max="255">
-      <input type="range" min="0" max="255">
-      <input type="range" min="0" max="255">
+      <div class="knob"><input type="range" min="0" max="255"><span class="value"></span></div>
+      <div class="knob"><input type="range" min="0" max="255"><span class="value"></span></div>
+      <div class="knob"><input type="range" min="0" max="255"><span class="value"></span></div>
     </div>
   </body>
 </html>
