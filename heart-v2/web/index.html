@@ -50,10 +50,71 @@
          min-width: 3ch;
          text-align: right;
      }
+
+     #controls {
+         display: flex;
+         align-items: center;
+         gap: 0.5em;
+         width: var(--display-size);
+         margin-top: 0.5em;
+     }
+
+     #controls button {
+         appearance: none;
+         -webkit-appearance: none;
+         border: none;
+         background: #2a2a2a;
+         color: #f0f0f0;
+         width: 36px;
+         height: 36px;
+         border-radius: 50%;
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         cursor: pointer;
+         padding: 0;
+         transition: background 0.15s;
+     }
+
+     #controls button:hover:not(:disabled) { background: #444; }
+     #controls button:active:not(:disabled) { background: #555; }
+     #controls button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+     #controls button svg {
+         width: 14px;
+         height: 14px;
+         fill: currentColor;
+     }
+
+     #controls .tick-readout {
+         font-family: monospace;
+         margin-left: auto;
+     }
     </style>
   </head>
   <body>
     <div id='container'>
+    </div>
+    <div id='controls'>
+      <button id='slower' title='Slower'>
+        <svg viewBox='0 0 24 24'><polygon points='11,4 11,20 1,12'/><polygon points='21,4 21,20 11,12'/></svg>
+      </button>
+      <button id='play-pause' title='Pause'>
+        <svg viewBox='0 0 24 24'><rect x='6' y='4' width='4' height='16'/><rect x='14' y='4' width='4' height='16'/></svg>
+      </button>
+      <button id='step' title='Step' disabled>
+        <svg viewBox='0 0 24 24'><polygon points='6,4 6,20 17,12'/><rect x='17' y='4' width='2' height='16'/></svg>
+      </button>
+      <button id='faster' title='Faster'>
+        <svg viewBox='0 0 24 24'><polygon points='3,4 3,20 13,12'/><polygon points='13,4 13,20 23,12'/></svg>
+      </button>
+      <button id='reset' title='Reset to default'>
+        <svg viewBox='0 0 24 24' style='fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round'>
+          <polyline points='3,4 3,10 9,10'/>
+          <path d='M5.5 15a8 8 0 1 0 1.9-8.3L3 10'/>
+        </svg>
+      </button>
+      <span class='tick-readout'><span id='tick-ms'></span> ms/tick</span>
     </div>
     <div id='knobs'>
       <div class="knob"><input type="range" min="0" max="255"><span class="value"></span></div>
