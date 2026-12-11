@@ -25,3 +25,20 @@ static inline struct light hsv2rgb(uint16_t hue, uint8_t sat, uint8_t val) {
     fast_hsv2rgb_8bit(hue, sat, val, &out.r, &out.g, &out.b);
     return out;
 }
+
+static inline uint8_t gamma(uint8_t v) {
+  uint16_t v16 = v;
+  return (v16 * v16) >> 8;
+}
+
+// HSV to sRGB -- apply a crude gamma. We use gamma=2 because that's
+// cheap to compute with integer math
+static inline struct light hsv2srgb(uint16_t hue, uint8_t sat, uint8_t val) {
+    struct light out;
+    uint8_t r, g, b;
+    fast_hsv2rgb_8bit(hue, sat, val, &r, &g, &b);
+    out.r = gamma(r);
+    out.g = gamma(g);
+    out.b = gamma(b);
+    return out;
+}

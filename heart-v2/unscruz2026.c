@@ -29,7 +29,7 @@ void mode_rainbow_ranges(uint16_t t, uint8_t s1, uint8_t s2) {
         }
 
         int hue = hue_offset + COLOR_MIN;
-        struct light color = hsv2rgb(hue, 255, v);
+        struct light color = hsv2srgb(hue, 255, v);
 
         leds[i] = color;
         leds[NLED-1-i] = color;
@@ -56,7 +56,7 @@ void mode_ourainbowrous(uint16_t t, uint8_t s1, uint8_t s2) {
 
         uint16_t hue = (2 * logical_pos * (HSV_HUE_MAX/(NLED*5)) + phase) % HSV_HUE_MAX;
 
-        leds[i] = hsv2rgb((uint16_t)hue, 255, s2);
+        leds[i] = hsv2srgb((uint16_t)hue, 255, s2);
     }
 }
 
@@ -114,9 +114,9 @@ void mode_nipunn(uint16_t t, uint8_t s1, uint8_t s2) {
 
     const uint8_t val = s2;
     struct light color_a =
-        hsv2rgb((hue_a+hue_adjust)%HSV_HUE_MAX, 255, val);
+        hsv2srgb((hue_a+hue_adjust)%HSV_HUE_MAX, 255, val);
     struct light color_b =
-        hsv2rgb((hue_b+hue_adjust)%HSV_HUE_MAX, 255, val);
+        hsv2srgb((hue_b+hue_adjust)%HSV_HUE_MAX, 255, val);
     struct light black = {0, 0, 0};
 
     struct light from, to;
@@ -168,7 +168,7 @@ void mode_nipunn(uint16_t t, uint8_t s1, uint8_t s2) {
 
 void mode_hv(uint16_t t, uint8_t s1, uint8_t s2) {
     uint16_t h = ((uint16_t)s1)*(HSV_HUE_STEPS/HSV_HUE_SEXTANT);
-    struct light rgb = hsv2rgb(h, 255, s2);
+    struct light rgb = hsv2srgb(h, 255, s2);
 
     for (int i = 0; i < NLED; i++) {
         leds[i] = rgb;
