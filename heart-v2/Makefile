@@ -17,6 +17,7 @@ $(WASM_OUT)/heart.js $(WASM_OUT)/heart.wasm: wasm_iface.c $(EXTRA_SRC) $(STAMPS)
 	     -o "${WASM_OUT}/heart.js" \
 	     $(filter-out $(STAMPS)/%,$^) \
 	     -sEXPORTED_FUNCTIONS=_tick,_num_lights,_leds \
+	     -sEXPORTED_RUNTIME_METHODS='HEAPU8' \
 	     -O2
 
 wasm: $(WASM_OUT)/heart.wasm
