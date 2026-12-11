@@ -174,7 +174,8 @@
     refresh() {
       function rescale(channel) {
         let raw = channel/256;
-        return 0.25 + 0.75 * channel;
+        raw = raw ** (1/3);
+        return 100*raw;
       }
 
       let p = 0;
