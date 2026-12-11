@@ -112,7 +112,7 @@ void mode_nipunn(uint16_t t, uint8_t s1, uint8_t s2) {
         }
     }
 
-    const uint8_t val = s2 >> 1;
+    const uint8_t val = s2;
     struct light color_a =
         hsv2rgb((hue_a+hue_adjust)%HSV_HUE_MAX, 255, val);
     struct light color_b =
