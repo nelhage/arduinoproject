@@ -75,6 +75,18 @@ void sleep_tick(void) {
     wdt_disable();
 }
 
+void safemode() {
+  DDRB = 0xFF;
+
+  while (1)
+  {
+    PORTB |= _BV(PB5);
+    _delay_ms(500);
+    PORTB &= ~_BV(PB5);
+    _delay_ms(500);
+  }
+}
+
 int main(void)
 {
     DDRD  &= 0x3;
@@ -90,6 +102,13 @@ int main(void)
 
     adc_init();
     lowpower();
+
+    uint8_t led_power = adc_read(5);
+    if (led_power < 100) {
+        // Programming mode -- LEDs are not powered. Don't drive the
+        // LEDs, just blink.
+        safemode();
+    }
 
     uint16_t t = 0;
 
